@@ -558,7 +558,7 @@ private fun BrandHeader() {
             Text("  Pocket", color = TextMain, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
             Text("Port", color = Accent, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
         }
-        Text("ANDROID", color = Muted, fontFamily = FontFamily.Monospace, fontSize = 8.sp)
+        Image(painterResource(R.drawable.osx01), "OSX01", Modifier.size(82.dp, 26.dp))
     }
 }
 
@@ -566,7 +566,7 @@ private fun BrandHeader() {
 private fun HeroBlock() {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            "ANDROID / TERMUX COMPATIBILITY",
+            "ANDROID  /  TERMUX    •    v0.4.0",
             color = Accent,
             fontFamily = FontFamily.Monospace,
             fontSize = 9.sp,

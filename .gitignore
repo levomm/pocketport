@@ -6,3 +6,8 @@ dist/
 build/
 *.egg-info/
 .pocketport/
+
+android-companion/.gradle/
+android-companion/.kotlin/
+*.jks
+*.keystore

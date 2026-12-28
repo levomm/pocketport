@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/pocketport-logo.svg" alt="PocketPort" width="720">
+  <img src="./assets/pocketport-banner.jpg" alt="PocketPort" width="100%">
 </p>
 
 <p align="center">
@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://pocketport.vercel.app/">Web scanner</a> ·
+  <a href="https://github.com/levomm/pocketport/releases/latest">Download signed APK</a> · <a href="./docs/ANDROID-RELEASE.md">Termux setup</a> · <a href="https://pocketport.vercel.app/">Web scanner</a> ·
   <a href="./docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="./experiments/deepseek-harness.md">DeepSeek Harness proof</a> ·
   <a href="./docs/LAUNCH.md">Launch kit</a>
