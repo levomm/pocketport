@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/pocketport-logo.svg" alt="PocketPort" width="720">
+  <img src="./assets/pocketport-banner.jpg" alt="PocketPort" width="100%">
 </p>
 
 <p align="center">
@@ -8,14 +8,14 @@
 </p>
 
 <p align="center">
-  <a href="https://pocketport.vercel.app/">Web scanner</a> ·
+  <a href="https://github.com/levomm/pocketport/releases/latest">Download signed APK</a> · <a href="./docs/ANDROID-RELEASE.md">Termux setup</a> · <a href="https://pocketport.vercel.app/">Web scanner</a> ·
   <a href="./docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="./experiments/deepseek-harness.md">DeepSeek Harness proof</a> ·
   <a href="./docs/LAUNCH.md">Launch kit</a>
 </p>
 
 <p align="center">
-  <img src="./assets/pocketport-github-showcase.jpg" alt="PocketPort on Android" width="760">
+  <img src="./docs/screenshots/home.png" alt="PocketPort connected to Core" width="30%"> <img src="./docs/screenshots/result.png" alt="HTTPie compatibility report" width="30%"> <img src="./docs/screenshots/details.png" alt="Termux installation plan" width="30%">
 </p>
 
 <p align="center">
