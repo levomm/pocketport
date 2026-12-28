@@ -1,0 +1,52 @@
+name: PocketPort signed Android release
+on:
+  push:
+    tags: ['android-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'levomm/pocketport' && startsWith(github.ref, 'refs/tags/android-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.0'
+      - name: Test and assemble
+        run: gradle --no-daemon -p android-companion :app:testDebugUnitTest :app:assembleRelease
+      - name: Check version and sign
+        env:
+          KS: ${{ secrets.POCKETPORT_KEYSTORE }}
+          PW: ${{ secrets.POCKETPORT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          export PATH="$ANDROID_HOME/build-tools/36.0.0:$PATH"
+          unsigned=android-companion/app/build/outputs/apk/release/app-release-unsigned.apk
+          version=${GITHUB_REF_NAME#android-v}
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          info=$(aapt dump badging "$unsigned")
+          [[ "$info" == *"package: name='app.pocketport.companion'"* && "$info" == *"versionName='$version'"* ]]
+          trap 'rm -f "$RUNNER_TEMP/pp.jks"' EXIT
+          printf %s "$KS" | base64 -d > "$RUNNER_TEMP/pp.jks"
+          apk="PocketPort-$version.apk"
+          apksigner sign --ks "$RUNNER_TEMP/pp.jks" --ks-pass env:PW --out "$apk" "$unsigned"
+          apksigner verify --print-certs "$apk"
+          sha256sum "$apk" > SHA256SUMS
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" PocketPort-*.apk SHA256SUMS --verify-tag --title "PocketPort Android ${GITHUB_REF_NAME#android-v}" --generate-notes
