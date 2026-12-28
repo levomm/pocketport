@@ -1,5 +1,7 @@
 # PocketPort for Android · OSX01
 
+![Scan, prepare and open Termux](../assets/termux-flow.jpg)
+
 ## First run
 
 Install the signed APK from [Releases](https://github.com/levomm/pocketport/releases). Android 8 or later is required. If an earlier development build has a different signature, Android blocks the upgrade. Save any local data before uninstalling that build.
@@ -16,7 +18,7 @@ pocketport doctor
 pocketport serve
 ```
 
-Leave Termux running and open PocketPort. Start the bridge again with `pocketport serve` after restarting Termux. Try `levomm/pocketport` as a first repository. Review the plan before preparing a workspace. Inspect commands before pasting them into Termux.
+Leave Termux running and open PocketPort. Start the bridge again with `pocketport serve` after restarting Termux. Try `httpie/cli` as a first repository. Review the plan before preparing a workspace. Inspect commands before pasting them into Termux.
 
 ## Data flow
 

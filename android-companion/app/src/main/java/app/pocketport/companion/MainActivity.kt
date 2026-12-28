@@ -328,7 +328,7 @@ private fun PocketPortApp() {
     val main = remember { Handler(Looper.getMainLooper()) }
     val client = remember { PocketPortBridgeClient() }
 
-    var repoInput by remember { mutableStateOf("deepseek-ai/deepseek-harness") }
+    var repoInput by remember { mutableStateOf("httpie/cli") }
     var bridge by remember { mutableStateOf(BridgeState()) }
     var plan by remember { mutableStateOf<PlanState?>(null) }
     var prepared by remember { mutableStateOf<PreparedState?>(null) }

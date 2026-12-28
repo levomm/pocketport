@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/pocketport-github-showcase.jpg" alt="PocketPort on Android" width="760">
+  <img src="./docs/screenshots/home.png" alt="PocketPort connected to Core" width="30%"> <img src="./docs/screenshots/result.png" alt="HTTPie compatibility report" width="30%"> <img src="./docs/screenshots/details.png" alt="Termux installation plan" width="30%">
 </p>
 
 <p align="center">
